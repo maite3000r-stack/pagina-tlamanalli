@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cursos Kids 🌈</title>
+  <link rel="stylesheet" href="cssstyle.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Diviertete aprendiendo 🌟</h1>
+    <p>5 cursos divertidos con cuentos, juegos y colores 🎨🎵🔬</p>
+  </header>
+
+  <main class="container">
+    <section class="courses">
+      
+      <article class="card" data-course="cuento">
+        <div class="card-inner">
+          <div class="card-front">
+            <h2>📚 Cuentos Mágicos</h2>
+            <p>Historias para soñar y crear.</p>
+          </div>
+          <div class="card-back">
+            <button class="btn">Ver actividades</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-course="juegos">
+        <div class="card-inner">
+          <div class="card-front">
+            <h2>🕹 Juegos</h2>
+            <p>Minijuegos para pensar y reír.</p>
+          </div>
+          <div class="card-back">
+            <button class="btn">Ver actividades</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-course="manualidades">
+        <div class="card-inner">
+          <div class="card-front">
+            <h2>✂ Manualidades</h2>
+            <p>Crear con manos y color.</p>
+          </div>
+          <div class="card-back">
+            <button class="btn">Ver actividades</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-course="musica">
+        <div class="card-inner">
+          <div class="card-front">
+            <h2>🎵 Música</h2>
+            <p>Canciones y ritmos divertidos.</p>
+          </div>
+          <div class="card-back">
+            <button class="btn">Ver actividades</button>
+          </div>
+        </div>
+      </article>
+      
+    </section>
+
+    <section class="extras">
+      <small>Tip: toca las tarjetas para ver actividades 🤩</small>
+    </section>
+  </main>
+
+  
+  <div id="activityModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <button class="close">✖</button>
+      <h3 id="modalTitle"></h3>
+      <div id="modalActivities"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Hecho con 💛 para niños</p>
+  </footer>
+
+  <script src="java.js"></script>
+</body>
+</html>

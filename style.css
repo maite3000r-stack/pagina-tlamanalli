@@ -1,0 +1,182 @@
+:root {
+  --jade: #00a86b;
+  --negro: #0a0a0a;
+  --dorado: #d4af37;
+  --blanco: #ffffff;
+}
+
+/* Reset y base */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--negro);
+  color: var(--dorado);
+}
+
+/* Encabezado */
+header {
+  background-color: var(--jade);
+  color: var(--blanco);
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+header h1 {
+  font-size: 3em;
+  margin: 0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Navegación */
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+  gap: 50px;
+  background-color: var(--negro);
+  border-top: 2px solid var(--dorado);
+  border-bottom: 2px solid var(--dorado);
+}
+
+nav li {
+  cursor: pointer;
+  text-align: center;
+  color: var(--dorado);
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+nav li:hover {
+  transform: scale(1.1);
+  color: var(--jade);
+}
+
+nav img {
+  width: 60px;
+  border-radius: 50%;
+  margin-bottom: 5px;
+  border: 2px solid var(--dorado);
+}
+
+/* Contenido principal */
+main {
+  padding: 50px 30px;
+  text-align: center;
+}
+
+/* Tarjetas de menú */
+.menu-categorias {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.menu-item {
+  background-color: var(--jade);
+  padding: 20px;
+  border-radius: 20px;
+  width: 200px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--blanco);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.menu-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+}
+
+.menu-item img {
+  width: 100%;
+  border-radius: 15px;
+  border: 2px solid var(--dorado);
+  margin-bottom: 10px;
+}
+
+/* Lista desplegable */
+.desplegable {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.8s ease-in-out;
+  margin-top: 30px;
+}
+
+.plato-item {
+  margin: 12px 0;
+  font-size: 18px;
+  color: var(--dorado);
+  border-bottom: 1px solid var(--jade);
+  padding-bottom: 8px;
+}
+
+/* Carrusel */
+#carrusel {
+  margin-top: 40px;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--blanco);
+}
+
+/* Imágenes generales */
+img {
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+}
+
+/* Footer */
+footer {
+  background-color: var(--jade);
+  color: var(--blanco);
+  text-align: center;
+  padding: 20px;
+  font-size: 16px;
+  border-top: 2px solid var(--dorado);
+
+}
+#reservas {
+  background-color: #0f0f0f;
+  color: #e0c97f;
+  padding: 2rem;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+#reservas h3 {
+  color: #00a86b;
+  margin-bottom: 1rem;
+}
+
+#reservas label {
+  display: block;
+  margin-top: 1rem;
+}
+
+#reservas input {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#reservas .boton {
+  margin-top: 1.5rem;
+  background-color: #00a86b;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#reservas .boton:hover {
+  background-color: #008b5a;
+}

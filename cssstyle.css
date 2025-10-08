@@ -1,0 +1,172 @@
+:root{
+  --bg1: linear-gradient(135deg,#FFDEE9 0%, #B5FFFC 100%);
+  --card-w: 220px;
+  --accent: #ff6b6b;
+  --glass: rgba(255,255,255,0.6);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Reset simple */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg1);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  color:#333;
+}
+
+/* Header */
+.hero{
+  width:100%;
+  text-align:center;
+  padding:20px 12px;
+  background:linear-gradient(90deg,#fff7b2, #ffd6f0);
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+.hero h1{
+  margin:0;
+  font-size:1.9rem;
+  letter-spacing:1px;
+}
+.hero p{margin:6px 0 0 0; opacity:0.9}
+
+/* Container */
+.container{
+  width:100%;
+  max-width:1100px;
+  padding:20px;
+}
+
+/* Cards layout */
+.courses{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(var(--card-w),1fr));
+  gap:18px;
+  align-items:start;
+}
+
+/* Card style - flip effect */
+.card{
+  perspective:1200px;
+  cursor:pointer;
+  width:100%;
+  max-width:var(--card-w);
+  margin:0 auto;
+}
+.card-inner{
+  position:relative;
+  width:100%;
+  height:180px;
+  transform-style:preserve-3d;
+  transition:transform 600ms cubic-bezier(.2,.8,.2,1);
+  border-radius:14px;
+  box-shadow:0 10px 18px rgba(0,0,0,0.12);
+}
+.card:hover .card-inner{transform:rotateY(10deg)}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-front, .card-back{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:14px;
+  color:#fff;
+  text-align:center;
+}
+
+/* Colorful fronts */
+.card-front{
+  background:linear-gradient(135deg,#6ee7b7,#3b82f6);
+  box-shadow: inset 0 -40px 80px rgba(255,255,255,0.06);
+}
+.card:nth-child(2) .card-front{background:linear-gradient(135deg,#ffd6a5,#ff7ab6)}
+.card:nth-child(3) .card-front{background:linear-gradient(135deg,#c7f9ff,#b28cff)}
+.card:nth-child(4) .card-front{background:linear-gradient(135deg,#fff6b2,#b3f0ff)}
+.card:nth-child(5) .card-front{background:linear-gradient(135deg,#fbc2eb,#a6c1ee)}
+
+.card-back{
+  background:var(--glass);
+  transform:rotateY(180deg);
+  color:#222;
+  gap:8px;
+}
+
+/* Buttons */
+.btn{
+  border:0;
+  padding:8px 12px;
+  border-radius:9px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 6px 10px rgba(0,0,0,0.08);
+}
+.btn.open{background:#fff; color:#111}
+.btn:not(.open){background:transparent; border:2px dashed rgba(0,0,0,0.08)}
+
+/* Extras */
+.extras{margin-top:18px; text-align:center}
+.footer{margin:24px 0 40px 0; text-align:center; opacity:0.9}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35));
+  z-index:50;
+  padding:18px;
+}
+.modal.hidden{display:none}
+.modal-content{
+  width:100%;
+  max-width:720px;
+  background:white;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.2);
+  position:relative;
+}
+.close{
+  position:absolute;
+  right:12px;
+  top:10px;
+  border:0;
+  background:transparent;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* Modal body styles */
+#modalBody{font-size:1rem; line-height:1.5; color:#222}
+.modal-actions{margin-top:12px; display:flex; gap:8px; flex-wrap:wrap}
+
+/* Balloons animation (fun background) */
+.balloon-area{position:relative; height:60px; overflow:hidden}
+.balloon{
+  position:absolute;
+  bottom:-60px;
+  width:36px; height:48px;
+  border-radius:18px 18px 18px 18px;
+  opacity:0.95;
+  transform-origin:center;
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0deg) scale(0.9); opacity:0.9}
+  100%{transform:translateY(-260px) rotate(360deg) scale(1.05); opacity:0.25}
+}
+
+/* Responsive tweaks */
+@media (max-width:600px){
+  .card-inner{height:160px}
+  .hero h1{font-size:1.4rem}
+}

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tlamanalli ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #004d36;
+  --dorado: #ffcc33;
+  --blanco: #fff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--blanco);
+  background: linear-gradient(-45deg, #004d36, #007a58, #00684a, #003d2b);
+  background-size: 400% 400%;
+  animation: fondo 12s ease infinite;
+  overflow-x: hidden;
+}
+
+@keyframes fondo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  padding: 10px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo img {
+  height: 90px;
+  width: 90px;
+  border-radius: 50%;
+  border: 3px solid var(--dorado);
+  box-shadow: 0 0 20px rgba(255,204,51,0.7);
+  animation: brillar 3s infinite alternate, flotar 4s ease-in-out infinite;
+  object-fit: cover;
+}
+
+@keyframes brillar {
+  0%,100% { filter: drop-shadow(0 0 6px #fff); }
+  50% { filter: drop-shadow(0 0 15px var(--dorado)); }
+}
+
+@keyframes flotar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px) rotate(-3deg); }
+  100% { transform: translateY(0px); }
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4em;
+  color: var(--dorado);
+  background: linear-gradient(90deg, #fff5c3, #ffcc33, #fff5c3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brilloLetra 3s linear infinite;
+  background-size: 200%;
+}
+
+@keyframes brilloLetra {
+  0% { background-position: -200px; }
+  100% { background-position: 200px; }
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--dorado);
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--dorado);
+  transition: width 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Sección Colorimetría y Paleta */
+#inicio {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  margin: 20px auto;
+  backdrop-filter: blur(4px);
+  max-width: 900px;
+}
+
+#inicio h3 {
+  color: var(--dorado);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8em;
+  margin-bottom: 10px;
+}
+
+#inicio p {
+  font-size: 1em;
+  margin-bottom: 5px;
+}
+
+/* Animación de la paleta */
+.paletaAnimada {
+  opacity: 0;
+  animation: aparecerPaleta 1.5s ease forwards, flotarPaleta 4s ease-in-out infinite;
+}
+
+@keyframes aparecerPaleta {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flotarPaleta {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 130px 20px 100px;
+}
+
+.hero img {
+  height: 260px;
+  width: 260px;
+  border-radius: 50%;
+  border: 5px solid var(--dorado);
+  box-shadow: 0 0 40px rgba(255,204,51,0.6);
+  object-fit: cover;
+  animation: aparecer 1.5s ease forwards, flotarHero 4s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flotarHero {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.hero h2 {
+  font-size: 2.2em;
+  margin-top: 30px;
+  color: var(--dorado);
+  letter-spacing: 2px;
+}
+
+.boton {
+  background: var(--dorado);
+  color: var(--verde);
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 0 15px rgba(255,255,255,0.5);
+  margin-top: 10px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: #ffe680;
+  transform: scale(1.1);
+  box-shadow: 0 0 25px var(--dorado);
+}
+
+/* Secciones */
+section {
+  padding: 80px 20px;
+  text-align: center;
+  max-width: 1000px;
+  margin: 50px auto;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+section h3 {
+  color: var(--dorado);
+  font-family: 'Playfair Display', serif;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+section p {
+  font-size: 1.1em;
+  margin-bottom: 15px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.card {
+  background: rgba(0,0,0,0.4);
+  border: 2px solid var(--dorado);
+  padding: 25px;
+  border-radius: 15px;
+  width: 280px;
+  box-shadow: 0 0 10px rgba(255,204,51,0.4);
+  transition: all 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 25px rgba(255,204,51,0.7);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--dorado);
+  margin-bottom: 10px;
+}
+
+.card button {
+  margin-top: 10px;
+  background: var(--dorado);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  color: var(--verde);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.card button:hover {
+  background: #fff5c3;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px var(--dorado);
+}
+
+footer {
+  background: rgba(0,0,0,0.7);
+  text-align: center;
+  padding: 25px;
+  font-weight: bold;
+  color: var(--dorado);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid var(--dorado);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  color: var(--blanco);
+  max-width: 500px;
+  backdrop-filter: blur(10px);
+  animation: subirModal 0.6s ease forwards;
+}
+
+@keyframes subirModal {
+  from { transform: translateY(80px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 15px;
+  border: 2px solid var(--dorado);
+  margin-bottom: 15px;
+}
+
+.cerrar {
+  background: var(--dorado);
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  color: var(--verde);
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.cerrar:hover {
+  background: #fff5c3;
+}
+
+@media (max-width: 768px) {
+  header { flex-direction: column; }
+  nav { margin-top: 10px; }
+  .hero img { height: 200px; width: 200px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="tlamanalli.jpg" alt="Logo">
+    <h1>Tlamanalli</h1>
+  </div>
+  <nav>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section id="inicio">
+  <h3>Colorimetría y Significado del Logo</h3>
+  <p><strong>Colorimetría:</strong> El verde (#004d36) representa la esperanza y la conexión con la naturaleza. El dorado (#ffcc33) simboliza la riqueza cultural y la elegancia.</p>
+  <p><strong>Significado del Logo:</strong> Nuestro logo refleja la tradición mexicana fusionada con la modernidad, destacando la identidad cultural y la innovación en cada proyecto que emprendemos
+    Figura principal AJOLOTE representa a MEXICO , la vida, la regeneracion y la conexion con la naturaleza.Refuerza la identidad cultural y relacion con el arte hecho a mano.El Jade: simbolo prehispanico de pureza,eternidad y valor sagrado. Dorado: refleja lujo,sofisticacion y valor.</p>
+  <img src="tlamanalli3.jpg" alt="Paleta de colores" class="paletaAnimada" style="width:80%; max-width:500px; border-radius:10px; border:2px solid var(--dorado); margin-top:15px;">
+</section>
+
+<section class="hero">
+  <img src="tlamanalli.jpg" alt="Logo Principal">
+  <h2>Bienvenido a Tlamanalli</h2>
+  <p>Donde la elegancia, tradición y modernidad se encuentran.</p>
+  
+  <a href="https://www.instagram.com/tlamanalli.mx?igsh=NG80cTNpMmN3Njgx" target="_blank" rel="noopener noreferrer" class="boton">Instagram</a>
+  <a href="tel:+524611234567" class="boton">Llamar</a>
+</section>
+
+<section id="nosotros">
+  <h3>Sobre Nosotros</h3>
+  <p>Somos una empresa orgullosamente mexicana que combina la herencia cultural con la innovación moderna.</p>
+  <button class="boton" onclick="abrirModal('nosotros')">Leer más</button>
+</section>
+
+<section id="servicios">
+  <h3>Nuestros Servicios</h3>
+  <div class="cards">
+    <div class="card">
+      <img src="consultoria.jpg" alt="Consultoría">
+      <h4>Consultoría</h4>
+      <p>Asesoría integral para tu crecimiento profesional y empresarial.</p>
+      <button onclick="abrirModal('consultoria')">Más información</button>
+    </div>
+    <div class="card">
+      <img src="diseno.jpg" alt="Diseño Web">
+      <h4>Diseño Web</h4>
+      <p>Creación de sitios modernos, dinámicos y optimizados.</p>
+      <button onclick="abrirModal('diseno')">Ver ejemplos</button>
+    </div>
+    <div class="card">
+      <img src="marketing.jpg" alt="Marketing Digital">
+      <h4>Marketing Digital</h4>
+      <p>Impulsa tu marca con estrategias innovadoras en redes sociales.</p>
+      <button onclick="abrirModal('marketing')">Conoce más</button>
+    </div>
+  </div>
+
+</section><section id="paginas">
+  <h3>Explora Nuestras Páginas</h3>
+  <div class="cards">
+    <div class="card">
+      <img src="inicio.jpg" alt="Restaurante">
+      <h4>Restaurante</h4>
+      <p>Visita nuestra página de restaurante con menús y reservas.</p>
+      <a href="index.html" class="boton">Ir al Restaurante</a>
+    </div>
+    <div class="card">
+      <img src="cat.jpg" alt="Cursos Educativos">
+      <h4>Cursos Educativos</h4>
+      <p>Descubre todos nuestros cursos y programas educativos.</p>
+      <a href="cursos.html" class="boton">Ir a Cursos</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="contacto">
+  <h3>Contacto</h3>
+  <p>
+    📞 <a href="tel:+522482601006">(246) 123-4567</a><br>
+    📧 <a href="mailto:contacto@tlamanalli.com">contacto@tlamanalli.com</a>
+  </p>
+  <a 
+    href="https://www.instagram.com/tlamanalli.mx?igsh=NG80cTNpMmN3Njgx" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    class="boton">Instagram</a>
+  <a href="tel:+524611234567" class="boton">Llamar</a>
+  <button class="boton" onclick="abrirModal('contacto')">Más información</button>
+</section>
+
+
+<footer>
+  © 2025 Tlamanalli | Todos los derechos reservados
+</footer>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <img id="modalImg" src="" alt="">
+    <h3 id="modalTitulo"></h3>
+    <p id="modalTexto"></p>
+    <button class="cerrar" onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+function abrirModal(tipo) {
+  const modal = document.getElementById("modal");
+  const modalImg = document.getElementById("modalImg");
+  const modalTitulo = document.getElementById("modalTitulo");
+  const modalTexto = document.getElementById("modalTexto");
+
+  const info = {
+    consultoria: { titulo: "Consultoría", texto: "Te ayudamos a crecer tu negocio con estrategias personalizadas.", img: "consultoria.jpg" },
+    diseno: { titulo: "Diseño Web", texto: "Creamos sitios modernos y optimizados.", img: "diseno.jpg" },
+    marketing: { titulo: "Marketing Digital", texto: "Impulsa tu marca con estrategias en redes.", img: "marketing.jpg" },
+    nosotros: { titulo: "Sobre Nosotros", texto: "Empresa mexicana que combina herencia cultural e innovación.", img: "nosotros.jpg" },
+    contacto: { titulo: "Contacto", texto: "Tel: (246)123-4567\nCorreo: contacto@tlamanalli.com", img: "contacto.jpg" }
+  };
+
+  modalTitulo.textContent = info[tipo].titulo;
+  modalTexto.textContent = info[tipo].texto;
+  modalImg.src = info[tipo].img;
+  modal.style.display = "flex";
+}
+
+function cerrarModal() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

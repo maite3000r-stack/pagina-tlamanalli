@@ -1,0 +1,134 @@
+body{
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background:#fffafc;
+  margin:0;
+}
+
+/* Encabezado */
+.hero{
+  background:linear-gradient(90deg,#ffb6b9,#fae3d9,#bbded6,#8ac6d1);
+  padding:25px;
+  text-align:center;
+  color:#444;
+  font-size:2rem;
+  font-weight:bold;
+  border-bottom:5px solid #ffe0f0;
+}
+
+/* Contenedor */
+.container{padding:20px;}
+.title{text-align:center; font-size:2rem; margin-bottom:20px; color:#444;}
+
+/* Tarjetas */
+.courses{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.course-card{
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.08);
+  text-align:center;
+  cursor:pointer;
+  transition:transform 0.2s, box-shadow 0.3s;
+  border:3px solid #ffe5ec;
+}
+.course-card:hover{
+  transform:scale(1.05);
+  box-shadow:0 8px 16px rgba(0,0,0,0.15);
+}
+.course-card img{
+  width:100%;
+  border-radius:20px 20px 0 0;
+}
+.course-card h3{
+  margin:12px 0;
+  color:#555;
+}
+
+/* Formulario */
+.form-section {
+  background: #fef9ff;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 400px;
+  margin: 40px auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.form-section h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #444;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+label {
+  font-weight: bold;
+  color: #333;
+}
+input, select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+button.btn {
+  background: #48dbfb;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button.btn:hover {
+  background: #1dd1a1;
+}
+
+/* Footer */
+.footer{
+  text-align:center;
+  padding:15px;
+  background:#f8f8f8;
+  color:#555;
+  font-size:0.9rem;
+  border-top:2px solid #eee;
+}
+#reseñas {
+  background-color: #0f0f0f;
+  color: #e0c97f;
+  padding: 2rem;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+.carrusel {
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.reseña {
+  display: none;
+  padding: 1rem;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.reseña.activa {
+  display: block;
+}
+
+.estrellas {
+  font-size: 1.5rem;
+  color: gold;
+  margin-top: 0.5rem;
+}
+
+.autor {
+  font-style: italic;
+  margin-top: 0.5rem;
+}
